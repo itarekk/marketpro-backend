@@ -115,7 +115,7 @@ class AuthController extends Controller
             ->where('email', $request->email)
             ->where('code', $request->otp)
             ->where('type', 'registration')
-            ->where('created_at', '>=', now()->subMinutes(15))
+            ->where('created_at', '>=', now()->subMinutes(1))
             ->first();
 
         if ($otpRecord) {
@@ -192,7 +192,7 @@ class AuthController extends Controller
             ->where('email', $request->email)
             ->where('code', $request->otp)
             ->where('type', 'reset')
-            ->where('created_at', '>=', now()->subMinutes(15))
+            ->where('created_at', '>=', now()->subMinutes(1))
             ->first();
 
         if ($otpRecord) {
@@ -240,7 +240,7 @@ class AuthController extends Controller
             ->where('email', $request->email)
             ->where('code', $request->otp)
             ->where('type', 'reset')
-            ->where('created_at', '>=', now()->subMinutes(15))
+            ->where('created_at', '>=', now()->subMinutes(1))
             ->first();
 
         if ($otpRecord) {
@@ -265,7 +265,7 @@ class AuthController extends Controller
             ->where('email', $request->email)
             ->where('code', $request->otp)
             ->where('type', 'reset')
-            ->where('created_at', '>=', now()->subMinutes(15))
+            ->where('created_at', '>=', now()->subMinutes(1))
             ->first();
 
         if (!$otpRecord) {
