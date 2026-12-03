@@ -80,7 +80,7 @@
                 <p>You are receiving this email because a request was made for <strong>{{ $purpose }}</strong> on your account.</p>
                 <p>Please use the following 6-digit verification code to complete the process:</p>
                 <div class="otp-code">{{ $otpCode }}</div>
-                <p>This code will expire in 15 minutes. If you did not make this request, you can safely ignore this email.</p>
+                <p>This code will expire in 1 minute. If you did not make this request, you can safely ignore this email.</p>
             </div>
             <div class="email-footer">
                 &copy; {{ date('Y') }} Market Pro. All rights reserved.
