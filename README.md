@@ -13,7 +13,7 @@ My part falls into three areas: the Laravel backend, the database, and the n8n +
 
 - **Email OTP authentication** (`app/Http/Controllers/authcontroller.php`, `app/Mail/OtpMail.php`, `resources/views/emails/otp.blade.php`):
   - Registration saves the user, generates a 6-digit code, stores it in the `otps` table and emails it. A separate step verifies the code.
-  - Verification only accepts codes created in the last 15 minutes.
+  - Verification only accepts codes created in the last minute (OTP validity is 1 minute).
 - **Password reset with OTP**: send a reset code, verify it, then set a new password (`sendResetOtp`, `verifyResetOtp`, `updatePassword` and the `auth/` views). Reset codes use the same `otps` table with type `reset`.
 - **Laravel Sanctum**: Sanctum configuration (`config/sanctum.php`) and the `personal_access_tokens` migration.
 - **Feature controllers**: favorites (list and toggle), reviews (create), price alerts (list, create, delete), notifications (list, delete) and the user profile (show, update).
